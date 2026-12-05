@@ -30,15 +30,15 @@ def show_books():
 
 
 def search_book():
-    book_id = input("Ізделетін кітап ID: ").strip()
-    found = False
-    for book in books:
-        if book.book_id == book_id:
-            print(book.display())
-            found = True
-            break
-    if not found:
-        print("Кітап табылмады!")
+    query = input("Кітап ID немесе атауын енгізіңіз: ").strip().lower()
+
+    for b in books:
+        if (b.book_id.lower() == query or
+                query in b.title.lower()):
+            print(b.display())
+            return
+
+    print("Кітап табылмады!")
 
 
 def borrow_book():
